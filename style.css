@@ -707,3 +707,289 @@ ul {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Dishes "view full menu" CTA
+   ========================================================================== */
+
+.dishes__more {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+/* navbar variant for pages without a full-bleed hero underneath it */
+.navbar--solid {
+  background-color: rgba(28, 24, 20, 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.navbar__nav a.is-active {
+  color: var(--cream);
+}
+
+.navbar__nav a.is-active::after {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Menu page — hero banner
+   ========================================================================== */
+
+.menu-hero {
+  position: relative;
+  min-height: 52vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: var(--nav-height);
+}
+
+.menu-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.menu-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.menu-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 16, 13, 0.6) 0%, rgba(20, 16, 13, 0.8) 60%, rgba(20, 16, 13, 0.94) 100%);
+}
+
+.menu-hero__content {
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--cream);
+}
+
+.menu-hero__content h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.menu-hero__content p {
+  color: var(--cream-dim);
+  font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   Menu page — search & category filters
+   ========================================================================== */
+
+.menu-toolbar {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 40;
+  background-color: var(--cream);
+  border-bottom: 1px solid rgba(28, 24, 20, 0.08);
+  padding: 1.2rem 1.5rem;
+}
+
+.menu-toolbar__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.menu-search {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: #fff;
+  border: 1.5px solid rgba(28, 24, 20, 0.12);
+  border-radius: 999px;
+  padding: 0.65rem 1.1rem;
+  flex: 1 1 260px;
+  max-width: 360px;
+}
+
+.menu-search svg {
+  width: 18px;
+  height: 18px;
+  color: #948c80;
+  flex-shrink: 0;
+}
+
+.menu-search input {
+  border: none;
+  outline: none;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--charcoal);
+  width: 100%;
+}
+
+.menu-search input::placeholder {
+  color: #a39a8d;
+}
+
+.menu-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.filter-btn {
+  border: 1.5px solid rgba(28, 24, 20, 0.14);
+  background-color: transparent;
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--ember);
+  color: var(--ember-dark);
+}
+
+.filter-btn.is-active {
+  background-color: var(--ember);
+  border-color: var(--ember);
+  color: var(--cream);
+}
+
+/* ==========================================================================
+   Menu page — food grid
+   ========================================================================== */
+
+.menu-section {
+  padding: 4rem 1.5rem 6rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6rem;
+}
+
+.food-card {
+  background-color: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(28, 24, 20, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(28, 24, 20, 0.14);
+}
+
+.food-card__image {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+}
+
+.food-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.food-card__badge {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  background-color: rgba(28, 24, 20, 0.75);
+  color: var(--cream);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+}
+
+.food-card__body {
+  padding: 1.4rem;
+}
+
+.food-card__title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.food-card__title-row h3 {
+  font-size: 1.1rem;
+}
+
+.food-card__price {
+  font-weight: 700;
+  color: var(--ember-dark);
+  white-space: nowrap;
+}
+
+.food-card__body p {
+  font-size: 0.9rem;
+  color: #6b6258;
+}
+
+.menu-empty {
+  text-align: center;
+  padding: 3rem 1.5rem 0;
+  color: #6b6258;
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   Menu page — responsive
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .menu-toolbar {
+    position: static;
+  }
+
+  .menu-toolbar__inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu-search {
+    max-width: none;
+    flex: none;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .food-card {
+    transition: none;
+  }
+}
